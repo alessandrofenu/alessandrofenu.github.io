@@ -117,7 +117,7 @@
 
     // ------------------------------------------------------------------ table
     const VIEWS = {
-        full: { kmax: 33, note: 'Whole groups. Striped cells show the known part, and ? marks a p-primary part that the sources do not fully determine (5- and 7-primary parts on small spheres in stems 22–33, and the 2-primary 33-stem for 10 ≤ n ≤ 27).' },
+        full: { kmax: 33, note: 'Whole groups. Striped cells show the known part, and ? marks a p-primary part that the sources do not fully determine (only the 2-primary 33-stem for 10 ≤ n ≤ 27).' },
         2: { kmax: 50, note: '2-primary components. Exact through stem 32, and in stem 33 for n ≤ 9 and n ≥ 28. Beyond that, gold striped cells give only the order 2^e, or bounds 2^a–2^b, from Baer’s 2026 machine computation.' },
         3: { kmax: 55, note: '3-primary components: Toda (2003) for odd n, Serre’s splitting for even n, and stable stems from Isaksen–Wang–Xu and Ravenel.' }
     };

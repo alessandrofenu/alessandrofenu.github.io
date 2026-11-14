@@ -317,6 +317,13 @@
             if (st.exact) return exactP(p, st.orders, src, 'p-stable');
             return Object.assign({}, st, { src, how: 'p-stable' });
         }
+        if (k < p * (2 * p - 2) - 2) {      // Toda 2003 Thm 2.5: complete p-primary answer below beta_1 (stem pq-2)
+            const q0 = 2 * p - 2, o = [];
+            if ((k + 1) % q0 === 0) o.push(p);                                  // alpha_r(2m+1), stem rq-1
+            const r0 = (k + 2) / q0;
+            if (Number.isInteger(r0) && m < r0) o.push(p);                      // unstable class, stem rq-2, 1 <= m < r
+            return exactP(p, o, [C('toda03', 'Theorem 2.5 (2nd line misprinted; corrected via Theorem 4.2(2))')], 'toda25');
+        }
         if (p === 3 && k <= 55) return exactP(3, three(k, n), [C('toda03', '§5.6 (table for k ≤ 55)')], 'toda03');
         const bo = D.bookOdd[n + k];
         if (bo && n + k >= 23 && n + k <= 25) return exactP(p, ppart(bo[n] || [], p), [C('hlmmoy26', { 23: 'Prop. 8.27 (proof)', 24: 'Prop. 9.25 (proof)', 25: 'Prop. 10.28 (proof)' }[n + k])], 'book-odd');
