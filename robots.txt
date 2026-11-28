@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /libri/
 
 Sitemap: https://alefenu.com/sitemap.xml

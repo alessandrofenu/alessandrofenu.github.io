@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libri - Alessandro Fenu</title>
+    <!-- Not for search engines: keep out of indexes and don't follow links -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Same palette as index.html */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #232223;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+        main { max-width: 900px; margin: 0 auto; padding: 32px 16px 48px; }
+        .section {
+            background-color: #363C3D;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            color: #847C6D;
+            margin: 0 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #94A3A1;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+        h1 .count { font-family: 'Inter', sans-serif; font-weight: 300; font-size: 0.5em; color: #94A3A1; text-transform: none; }
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            color: #94A3A1;
+            font-size: 1.05em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 28px 0 8px;
+        }
+        a { color: #94A3A1; }
+        .home { display: inline-block; margin-bottom: 16px; font-size: 0.9em; text-decoration: none; }
+        .home:hover { color: #847C6D; }
+        #search {
+            width: 100%;
+            padding: 10px 12px;
+            font: inherit;
+            color: #cccccc;
+            background: #2B2F30;
+            border: 1px solid #4A5152;
+            border-radius: 6px;
+            outline: none;
+        }
+        #search:focus { border-color: #94A3A1; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        li a {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 10px 4px;
+            border-bottom: 1px solid #4A5152;
+            text-decoration: none;
+            color: #cccccc;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+        li a:hover, li a:focus-visible { color: #ffffff; background-color: #3E4546; }
+        .title { overflow-wrap: anywhere; }
+        .size { flex-shrink: 0; font-size: 0.8em; color: #94A3A1; font-variant-numeric: tabular-nums; }
+        .status { color: #94A3A1; font-style: italic; margin-top: 16px; }
+        @media (max-width: 600px) {
+            main { padding: 16px 16px 32px; }
+            .section { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="home" href="/">&larr; alefenu.com</a>
+        <div class="section">
+            <h1>Libri <span class="count" id="count"></span></h1>
+            <input id="search" type="search" placeholder="Search…" autocomplete="off" aria-label="Search books">
+            <div id="list"></div>
+            <p class="status" id="status">Loading…</p>
+        </div>
+    </main>
+
+    <script>
+        // The list is read from the GitHub repository that hosts the site, so adding
+        // a PDF to the libri/ folder (and pushing) is enough: nothing else to update.
+        const OWNER = 'alessandrofenu';
+        const REPO = 'alessandrofenu.github.io';
+        const FOLDER = 'libri';
+        const CACHE_KEY = 'libri-cache-v1';
+        const CACHE_MS = 10 * 60 * 1000; // GitHub allows 60 unauthenticated requests/hour per visitor
+
+        const api = path => `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+
+        // Folder listing, including subfolders (each subfolder becomes a section)
+        async function listFolder(path) {
+            const res = await fetch(api(path), { headers: { Accept: 'application/vnd.github+json' } });
+            if (!res.ok) throw new Error(res.status === 403 ? 'rate' : String(res.status));
+            const items = await res.json();
+            const books = [];
+            for (const it of items) {
+                if (it.type === 'file' && /\.pdf$/i.test(it.name)) {
+                    books.push({ path: it.path, name: it.name, size: it.size });
+                } else if (it.type === 'dir') {
+                    books.push(...await listFolder(it.path));
+                }
+            }
+            return books;
+        }
+
+        async function loadBooks() {
+            try {
+                const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+                if (cached && Date.now() - cached.time < CACHE_MS) return cached.books;
+            } catch (e) { /* no storage: just fetch */ }
+            const books = await listFolder(FOLDER);
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), books })); } catch (e) {}
+            return books;
+        }
+
+        // "[Naef-Safronov]_string_coproduct.pdf" -> "[Naef-Safronov] string coproduct" (hyphens kept: they join author names)
+        const prettify = name => name.replace(/\.pdf$/i, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
+
+        const formatSize = bytes => bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+
+        // Relative URL so it works on alefenu.com/libri/ and on any domain pointing here
+        const fileUrl = path => path.slice(FOLDER.length + 1).split('/').map(encodeURIComponent).join('/');
+
+        const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+        function render(books, query) {
+            const list = document.getElementById('list');
+            const q = query.trim().toLowerCase();
+            const shown = books.filter(b => !q || prettify(b.path).toLowerCase().includes(q));
+
+            // Group by subfolder ('' = top level, shown first)
+            const groups = new Map();
+            for (const b of shown) {
+                const rel = b.path.slice(FOLDER.length + 1);
+                const dir = rel.includes('/') ? rel.slice(0, rel.lastIndexOf('/')) : '';
+                if (!groups.has(dir)) groups.set(dir, []);
+                groups.get(dir).push(b);
+            }
+            const dirs = [...groups.keys()].sort((a, b) => a === '' ? -1 : b === '' ? 1 : collator.compare(a, b));
+
+            list.innerHTML = '';
+            for (const dir of dirs) {
+                if (dir) {
+                    const h = document.createElement('h2');
+                    h.textContent = dir.split('/').map(prettify).join(' / ');
+                    list.appendChild(h);
+                }
+                const ul = document.createElement('ul');
+                for (const b of groups.get(dir).sort((x, y) => collator.compare(prettify(x.name), prettify(y.name)))) {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = fileUrl(b.path);
+                    a.target = '_blank';
+                    a.rel = 'noopener';
+                    const t = document.createElement('span');
+                    t.className = 'title';
+                    t.textContent = prettify(b.name);
+                    const s = document.createElement('span');
+                    s.className = 'size';
+                    s.textContent = formatSize(b.size);
+                    a.append(t, s);
+                    li.appendChild(a);
+                    ul.appendChild(li);
+                }
+                list.appendChild(ul);
+            }
+
+            document.getElementById('count').textContent = books.length ? `${books.length} ${books.length === 1 ? 'book' : 'books'}` : '';
+            const status = document.getElementById('status');
+            status.textContent = !books.length ? 'No books yet.' : !shown.length ? 'No match.' : '';
+            status.hidden = !status.textContent;
+        }
+
+        (async () => {
+            const search = document.getElementById('search');
+            try {
+                const books = await loadBooks();
+                render(books, search.value);
+                search.addEventListener('input', () => render(books, search.value));
+            } catch (e) {
+                document.getElementById('status').textContent = e.message === 'rate'
+                    ? 'Too many requests to GitHub from this network. Try again in a few minutes.'
+                    : 'Could not load the list of books.';
+            }
+        })();
+    </script>
+</body>
+</html>
