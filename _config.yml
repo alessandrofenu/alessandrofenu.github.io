@@ -1,0 +1,37 @@
+# Jekyll configuration. GitHub Pages builds the site with it on every push.
+# Only files that start with a "---" front-matter block are processed;
+# everything else (index.html, PDFs, compute/, ...) is copied unchanged.
+
+title: Alessandro Fenu
+description: Notes on weekly readings in algebraic topology and related topics.
+author: Alessandro Fenu
+url: https://alefenu.com
+baseurl: ""
+lang: en
+timezone: Europe/Rome
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax   # $$...$$ -> \(...\) inline, \[...\] display
+  hard_wrap: false
+  auto_ids: true
+
+# Post URLs: /blog/<slug>/
+permalink: /blog/:title/
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - BLOG_GUIDE.md

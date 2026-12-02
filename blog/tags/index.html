@@ -1,0 +1,22 @@
+---
+layout: default
+title: Tags
+description: Blog posts grouped by tag.
+---
+<section class="section blog-index">
+    <h1>Tags</h1>
+    <p class="blog-intro"><a href="{{ '/blog/' | relative_url }}">&larr; All posts</a></p>
+
+    {%- assign tags = site.tags | sort %}
+    {%- for tag in tags %}
+    <h2 class="year" id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
+    <ul class="post-list compact">
+        {%- for post in tag[1] %}
+        <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </li>
+        {%- endfor %}
+    </ul>
+    {%- endfor %}
+</section>

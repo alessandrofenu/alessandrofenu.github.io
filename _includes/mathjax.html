@@ -1,0 +1,36 @@
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']],
+      processEnvironments: true,
+      tags: 'ams',
+      // Shared macros, usable in every post.
+      macros: {
+        N: '\\mathbb{N}',
+        Z: '\\mathbb{Z}',
+        Q: '\\mathbb{Q}',
+        R: '\\mathbb{R}',
+        C: '\\mathbb{C}',
+        Hom: '\\operatorname{Hom}',
+        End: '\\operatorname{End}',
+        Aut: '\\operatorname{Aut}',
+        Ext: '\\operatorname{Ext}',
+        Tor: '\\operatorname{Tor}',
+        Map: '\\operatorname{Map}',
+        Conf: '\\operatorname{Conf}',
+        coker: '\\operatorname{coker}',
+        im: '\\operatorname{im}',
+        id: '\\mathrm{id}',
+        colim: '\\operatorname*{colim}',
+        hocolim: '\\operatorname*{hocolim}',
+        holim: '\\operatorname*{holim}',
+        cat: ['\\mathsf{#1}', 1]
+      }
+    },
+    options: {
+      ignoreHtmlClass: 'no-math'
+    }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"></script>

@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<article class="section post">
+    <header class="post-header">
+        <p class="post-meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+            {%- for tag in page.tags %}
+            <a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>
+            {%- endfor %}
+        </p>
+        <h1>{{ page.title }}</h1>
+        {%- if page.readings %}
+        <div class="readings">
+            <span class="readings-label">Reading{% if page.readings.size > 1 %}s{% endif %}</span>
+            <ul>
+                {%- for r in page.readings %}
+                <li>
+                    {%- if r.author %}{{ r.author }}, {% endif -%}
+                    {%- if r.link %}<a href="{{ r.link }}"><em>{{ r.title }}</em></a>{% else %}<em>{{ r.title }}</em>{% endif -%}
+                    {%- if r.note %}. {{ r.note }}{% endif -%}
+                </li>
+                {%- endfor %}
+            </ul>
+        </div>
+        {%- endif %}
+    </header>
+
+    <div class="post-body">
+        {{ content }}
+    </div>
+
+    <nav class="post-nav">
+        <span>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% endif %}</span>
+        <a href="{{ '/blog/' | relative_url }}">All posts</a>
+        <span>{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}</span>
+    </nav>
+</article>

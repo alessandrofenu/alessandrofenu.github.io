@@ -1,0 +1,40 @@
+---
+layout: default
+title: Blog
+description: Notes on my weekly readings in algebraic topology and related topics.
+---
+<section class="section blog-index">
+    <h1>Blog</h1>
+    <p class="blog-intro">
+        Notes on my weekly readings.
+        <a href="{{ '/blog/tags/' | relative_url }}"><i class="fas fa-tags"></i> Tags</a>
+        <a href="{{ '/blog/feed.xml' | relative_url }}"><i class="fas fa-rss"></i> RSS</a>
+    </p>
+
+    {%- if site.posts.size == 0 %}
+    <p>No posts yet.</p>
+    {%- endif %}
+
+    {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+    {%- for year in years %}
+    <h2 class="year">{{ year.name }}</h2>
+    <ul class="post-list">
+        {%- for post in year.items %}
+        <li>
+            <p class="post-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B" }}</time>
+                {%- for tag in post.tags %}
+                <a class="tag" href="{{ '/blog/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>
+                {%- endfor %}
+            </p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            {%- if post.description %}
+            <p class="summary">{{ post.description }}</p>
+            {%- else %}
+            <div class="summary">{{ post.excerpt }}</div>
+            {%- endif %}
+        </li>
+        {%- endfor %}
+    </ul>
+    {%- endfor %}
+</section>
