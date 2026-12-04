@@ -17,9 +17,9 @@ Preparing the example was nonetheless very interesting and formative, I decided 
 
 **Definition (Massey product)** Let $$u_1, \dots, u_n \in H^{\bullet}(C)$$, where $$C$$ is a cochain complex. We will call a *defining system* for $$\{u_i\}$$ a collection of cochains $$\{c_{i,j}\}$$ where the indices range in $$\{1\le i<j\le n+1, \,\, (i, j)\ne (1, n+1)\}$$ satisfying the equations
 $$
-H^{\bullet}(C)\ni[c_{i, i+1}]=u_i, \,\, 1\leq i\leq n \hspace{5em} dc_{i, j}=\sum_{i<k<j} \bar{c_{i, k}}\cdot c_{k, j}
+H^{\bullet}(C)\ni[c_{i, i+1}]=u_i, \,\, 1\leq i\leq n \qquad dc_{i, j}=\sum_{i<k<j} \bar{c_{i, k}}\cdot c_{k, j}
 $$
-where $$\bar{c}=(-1)^{|c|+1} c$$ is just an eventual sign-changing. Then the element $$\sum\limits_{1<i< n+1} \bar{c_{1, i}}c_{i, n+1}$$ are cocycles, which then represent classes inside $$H^{\bullet}(C)$$. We will call *Massey product of* and indicate it with $$<u_1, \dots, u_n>$$ the **set** of classes in $$H^{\bullet}(C)$$ attained varying amongst all of the defining systems (this set can be empty).
+where $$\bar{c}=(-1)^{|c|+1} c$$ is just an eventual sign-changing. Then the element $$\sum\limits_{1<i< n+1} \bar{c_{1, i}}c_{i, n+1}$$ are cocycles, which then represent classes inside $$H^{\bullet}(C)$$. We will call *Massey product of* and indicate it with $$\langle u_1, \dots, u_n \rangle$$ the **set** of classes in $$H^{\bullet}(C)$$ attained varying amongst all of the defining systems (this set can be empty).
 
 For $$n=3$$ we find the usual notion of triple massey product: the "usual" indeterminacy is hidden under the "varying amongst all of the defining systems" part, while the condition $$u_1\smile u_2=u_2\smile u_3=0$$ is visible via the equations $$[c_{1, 2}]=u_1, [c_{2, 3}]=u_2, [c_{34}]=u_3, \pm c_{12}c_{23}=dc_{1,3}, \pm c_{2,3}c_{3, 4}=dc_{2, 4}$$ and the trivial observation that images of $$d$$ are zero in cohomology.
 
