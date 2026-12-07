@@ -25,6 +25,7 @@ Text with inline math $$\pi_n(X)$$.
 ```
 
 - Draft: add `published: false` to the front matter.
+- Readings are numbered [1], [2], … under the title. Cite one in the text as `[[1]](#reading-1)`.
 - Images: put them in `blog/img/` and write `![caption](/blog/img/file.png)`.
 - `_posts/2026-12-02-formatting-test.md` shows every feature (it has `published: false`).
 

@@ -172,8 +172,11 @@ h1, h2, h3, h4 {
     letter-spacing: 0.5px;
     color: #94A3A1;
 }
-.readings ul { margin: 4px 0 0; padding-left: 20px; }
-.readings li { margin: 2px 0; }
+/* Readings are numbered [1], [2], ...; cite them in the text as [[1]](#reading-1). */
+.readings ol { list-style: none; margin: 4px 0 0; padding-left: 0; }
+.readings li { margin: 2px 0; scroll-margin-top: 80px; }
+.reading-num { color: #94A3A1; margin-right: 6px; }
+.readings li:target { color: #e0e0e0; }
 
 .post-body { font-size: 1.05em; }
 .post-body h2 { font-size: 1.6em; margin: 36px 0 12px; }

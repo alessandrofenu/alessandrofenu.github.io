@@ -13,15 +13,16 @@ layout: default
         {%- if page.readings %}
         <div class="readings">
             <span class="readings-label">Reading{% if page.readings.size > 1 %}s{% endif %}</span>
-            <ul>
+            <ol>
                 {%- for r in page.readings %}
-                <li>
+                <li id="reading-{{ forloop.index }}">
+                    <span class="reading-num">[{{ forloop.index }}]</span>
                     {%- if r.author %}{{ r.author }}, {% endif -%}
                     {%- if r.link %}<a href="{{ r.link }}"><em>{{ r.title }}</em></a>{% else %}<em>{{ r.title }}</em>{% endif -%}
                     {%- if r.note %}. {{ r.note }}{% endif -%}
                 </li>
                 {%- endfor %}
-            </ul>
+            </ol>
         </div>
         {%- endif %}
     </header>
