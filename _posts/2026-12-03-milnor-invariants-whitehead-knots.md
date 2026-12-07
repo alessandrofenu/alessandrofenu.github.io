@@ -65,6 +65,32 @@ For example, $$\bar{\mu}(1, 2, 3)$$ is the class of $$\mu(1, 2, 3)$$ modulo $$(\
 A result by Milnor now tells us: the $$\bar{\mu}$$ is a well defined (sequence of) invariant(s) for knots.
 
 
+Now for the last definition.
+
+**Definition (Conway's polynomial of a link)**. We will define the Conway polynomial of an oriented link in the following way using skein relations.
+
+$$
+  \nabla_{\text{unknot}}=1 \qquad \nabla_{L^{+}}-\nabla_{L^{-}}=z\cdot \nabla_{L_0}
+$$
+
+where $$L^{+}, L^{-}, L_0$$ are respectively the links where the same crossing in a diagram of $$L$$ are positive, negative or smoothed (no crossing).
+
+As I told during the talk, the first time I saw such a definition, I had clearly lots of questions. This skein relation is enough to recursively compute? Why doesn't this depend on the diagram? Why is it an invariant?
+
+One way of answering the lasts two questions is the following:
+
+**Theorem** Define 
+$$
+z=t^{\frac{1}{2}}-t^{\frac{-1}{2}}
+$$
+then
+$$\nabla(z)_{L} \deteq z\cdot \delta_{L}(t, \dots, t).$$
+
+Given well-definition and isotopy invariance of the Alexander's polynomial of a link, positively answers the last two questions.
+
+Regarding the first one: associate to a diagram $$D$$ the pair of integers $$(\text{# crossings}, \text{#lenght of a minimal uncrossing sequence})$$. This gives the set of knot diagrams of a partial (lexicographic) order with meets (minimums) and with respect to this order, two terms out of three of the skein-recurrence relations are strictly smaller than the third, so the recurrence is a computational algorithm that ends.
+
+
 This first paragraph is the excerpt shown on the blog index when no `description` is given. Inline math uses double dollars: $$\pi_1(X)$$, $$H_*(X;\Z)$$, $$\colim_i X_i$$.
 
 ## Display math
