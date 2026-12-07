@@ -39,7 +39,7 @@ When the user asks to upload, publish, push or sync this folder to GitHub, do th
    ```
    git add -A
    git commit -m "<short description of the changes>"
-   git push origin main
+   timeout 90 git push origin main   # pushes sometimes hang on the network: on timeout, just retry
    ```
    The site rebuilds in 1–2 minutes. Give the user https://alefenu.com.
 
