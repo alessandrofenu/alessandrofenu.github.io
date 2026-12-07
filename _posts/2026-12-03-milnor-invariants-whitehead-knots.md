@@ -47,8 +47,18 @@ $$
 landing in the units of the formal series in $$l$$ **non-commuting** variables.
 By the theorem above, we know that - up to some ambiguity in $$\gamma_n F$$ - we can write $$\lambda_j$$ as a word in the $$x_i$$. Then
 $$
-\mathcal{M}(\lambda_j)=1+\sum_{r\ge 1} \sum_{i_1, \dots, i_r} \mu(i_1, \dots, i_r, j) \cdot X_{i_1}\cdot X_{i_2}\dots X_{i_r}
+\mathcal{M}(\lambda_j)=1+\sum_{r\ge 1} \sum_{i_1, \dots, i_r} \mu(i_1, \dots, i_r, j) \cdot X_{i_1}\cdot X_{i_2}\dots X_{i_r}.
 $$
+One can ask himself how this writing is "unambiguous" (it seems to depend on the choice of $$n$$, on the choice of the word, on the ambiguity of the quotient by $$\gamma_n \pi_1$$). Actually: by choosing $$n$$big enough (it suffices bigger than $$r+1$$) and noting that word in $$F_n$$ has the form $$1+ \text{ terms of degree at least }n$$ we obtain that these $$\mu$$ are well defined *integers*.. but they are not well-behaved isotopy invariants of knots.
+
+Milnor defined then the $$\bar{\mu()}$$ as follows: $$\bar{\mu}(i_1, \dots, i_r, j)$$ is the class of
+$$
+\mu(i_1, \dots, i_r, j)$$ modulo $$gcd(\mu(\text{ every sequence obtained by the original forgetting one element, and its cyclic permutations }))
+$$
+
+For example, $$\bar{\mu}(1, 2, 3)$$ is the class of $$\mu(1, 2, 3)$$ modulo $$(\mu(1,2), \mu(2, 1), \mu(1, 3), \mu(3, 1), \mu(2, 3), \mu(3, 2))$$.
+
+A result by Milnor now tells us: the $$\bar{\mu}$$ is a well defined (sequence of) invariant(s) for knots.
 
 
 This first paragraph is the excerpt shown on the blog index when no `description` is given. Inline math uses double dollars: $$\pi_1(X)$$, $$H_*(X;\Z)$$, $$\colim_i X_i$$.
