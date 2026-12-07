@@ -53,4 +53,10 @@ When the user asks to upload, publish, push or sync this folder to GitHub, do th
 
 - `CLAUDE.md` and `BLOG_GUIDE.md` are listed under `exclude:` in `_config.yml`, so they are not served on the site.
 - `CNAME` must stay (`alefenu.com`).
-- How to write blog posts: `BLOG_GUIDE.md`.
+- How to write blog posts: `BLOG_GUIDE.md`. Read it before formatting a post.
+- When uploading a post, read the diff and check it against the "Common mistakes" table
+  in `BLOG_GUIDE.md` and the shortcuts in `_includes/mathjax.html`. Report problems
+  (and typos) to the user and ask before fixing: never change their wording without asking.
+  The user writes `**Definition (…)**` / `**Theorem (…)**` as plain bold: offer to wrap them in
+  `<div class="definition|theorem" markdown="1">…</div>` (blank line after the opening tag and
+  before `</div>`).

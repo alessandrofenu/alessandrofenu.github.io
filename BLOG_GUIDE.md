@@ -63,6 +63,20 @@ Text with inline math $$\pi_n(X)$$.
 ```
 
 Classes: `theorem`, `definition`, `remark`, `example`, `proof`.
+A bold `**Definition.**` without a class or div is plain text, with no box.
+Use the div form as soon as the block has display math, a list or a second paragraph.
+
+## Common mistakes (seen in real posts)
+
+| Wrong | Right | Why |
+|---|---|---|
+| `$x$` | `$$x$$` | single dollars are not math: shown literally |
+| `\text{# crossings}` | `\text{\# crossings}` | bare `#` breaks the formula |
+| `\deteq` (or any made-up command) | `\doteq` | unknown commands show as red errors; check `_includes/mathjax.html` for the shortcuts |
+| formula / paragraph inside a numbered item, not indented | indent it 3 spaces, blank line before | otherwise the list ends and the next item restarts at 1 |
+| `$$n$$big` | `$$n$$ big` | no automatic space after inline math |
+
+- Do not leave the demo text of the formatting test in a real post; copy only the front matter.
 
 ## Files
 
