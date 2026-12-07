@@ -53,9 +53,9 @@ $$
 \mathcal{M}(\lambda_j)=1+\sum_{r\ge 1} \sum_{i_1, \dots, i_r} \mu(i_1, \dots, i_r, j) \cdot X_{i_1}\cdot X_{i_2}\dots X_{i_r}.
 $$
 
-One can ask himself how this writing is "unambiguous" (it seems to depend on the choice of $$n$$, on the choice of the word, on the ambiguity of the quotient by $$\gamma_n \pi_1$$). Actually: by choosing $$n$$big enough (it suffices bigger than $$r+1$$) and noting that word in $$F_n$$ has the form $$1+ \text{ terms of degree at least }n$$ we obtain that these $$\mu$$ are well defined *integers*.. but they are not well-behaved isotopy invariants of knots.
+One can ask himself how this writing is "unambiguous" (it seems to depend on the choice of $$n$$, on the choice of the word, on the ambiguity of the quotient by $$\gamma_n \pi_1$$). Actually: by choosing $$n$$ big enough (it suffices bigger than $$r+1$$) and noting that word in $$F_n$$ has the form $$1+ \text{ terms of degree at least }n$$ we obtain that these $$\mu$$ are well defined *integers*.. but they are not well-behaved isotopy invariants of knots.
 
-Milnor defined then the $$\bar{\mu()}$$ as follows: $$\bar{\mu}(i_1, \dots, i_r, j)$$ is the class of
+Milnor defined then the $$\bar{\mu}$$ as follows: $$\bar{\mu}(i_1, \dots, i_r, j)$$ is the class of
 $$
 \mu(i_1, \dots, i_r, j)$$ modulo $$gcd(\mu(\text{sequences obtained by the original without one element, and cyclic permutations }))
 $$
