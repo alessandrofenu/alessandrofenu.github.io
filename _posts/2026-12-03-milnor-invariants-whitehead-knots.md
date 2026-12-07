@@ -97,11 +97,12 @@ We are now ready to cite the main result.
 **Theorem (Milnor, Turaev)**. Suppose $$E$$ is the exterior of a link $$L$$ with $$l\ge 2$$ components, $$\{x_i\}$$ a choice of standard meridians and $$\{a_i\}$$ dual basis of the $$x_i$$'s in $$H^1(E)$$. Suppose moreover all the $$\bar{\mu}$$ invariants of length at most $$q$$ vanish. Then
 
 1. The following Massey product is well defined and satisfies
-$$
-\stackrel{\in H^{2}(E)}{\langle a_{i_1}, a_{i_2},\dots, a_{i_r}\rangle}\stackrel{\in H_2(E)}{[T_j]}  = (\delta_{i_1, j}- \delta_{i_r, j})\cdot \bar{\mu}(i_1, \dots, i_r, j)
-$$
 
-where the $$\bar{\mu}(\bullet)$$ is actually an integer;
+   $$
+   \stackrel{\in H^{2}(E)}{\langle a_{i_1}, a_{i_2},\dots, a_{i_r}\rangle}\stackrel{\in H_2(E)}{[T_j]}  = (\delta_{i_1, j}- \delta_{i_r, j})\cdot \bar{\mu}(i_1, \dots, i_r, j)
+   $$
+
+   where the $$\bar{\mu}(\bullet)$$ is actually an integer;
 
 2. Milnor's torsion $$\tau(E)$$ is a polynomial lying in $$I^{q(l-1)-1}$$, where $$I$$ is the kernel of the $$(1, \dots, 1)$$ evaluation of the Alexander polynomial $$\mathbb{Z}[t_1, \dots, t_l]\rightarrow \mathbb{Z}$$;
 
