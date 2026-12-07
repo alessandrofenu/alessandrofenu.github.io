@@ -1,5 +1,5 @@
 ---
-title: "Milnor's Invariants of Whitead's $$W_k$$ knots"
+title: "Milnor's Invariants of Whitehead's \\(W_k\\) Knots"
 published: true        # set to true to see it on the site, then delete this file
 tags: [homotopy theory, knots, knot-theory, invariants, milnor, massey]
 description: A calculation of the Milnor's invariants of the knots W_k
