@@ -79,7 +79,7 @@ As I told during the talk, the first time I saw such a definition, I had clearly
 
 One way of answering the lasts two questions is the following:
 
-**Theorem** Define 
+**Theorem**. Define 
 $$
 z=t^{\frac{1}{2}}-t^{\frac{-1}{2}}
 $$
@@ -90,6 +90,22 @@ Given well-definition and isotopy invariance of the Alexander's polynomial of a 
 
 Regarding the first one: associate to a diagram $$D$$ the pair of integers $$(\text{\# crossings}, \text{\# length of a minimal uncrossing sequence})$$. This gives the set of knot diagrams of a partial (lexicographic) order with meets (minimums) and with respect to this order, two terms out of three of the skein-recurrence relations are strictly smaller than the third, so the recurrence is a computational algorithm that ends.
 
+We are now ready to cite the main result.
+
+## Main Theorem
+
+**Theorem (Milnor, Turaev)**. Suppose $$E$$ is the exterior of a link $$L$$ with $$l\ge 2$$ components, $$\{x_i\}$$ a choice of standard meridians and $\{a_i\}$ dual basis of the $$x_i$$'s in $$H^1(E)$$. Suppose moreover all the $$\bar{\mu}$$ invariants of lenght at most $$q$$ vanishes. Then
+
+1. The following massey product is well defined and respect the following
+$$
+\stackrel{\in H^{2}(E)}{\langle a_{i_1}, a_{i_2},\dots, a_{i_r}\rangle}\stackrel{\in H_2(E)}{[T_j]}  = (\delta_{i_1, j}- \delta_{i_r, j})\cdot \bar{\mu}(i_1, \dots, i_r, j)
+$$
+
+where the $$\bar{\mu}(\bullet)$$ is actually an integer;
+
+2. Milnor's torsion $$\tau(E)$$ is a polynomial lying in $$I^{q(l-1)-1}$$, where $$I$$ is the kernel of the $$(1, \dots, 1)$$ evualuation of the alexander polynomial $$\mathbb{Z}[t_1, \dots, t_l]\rightarrow \mathbb{Z}$$;
+
+3. $$\nabla_L(z)=\text{constant}\cdot z^{q(l-1)} + \text{ higher degree terms}$$.
 
 This first paragraph is the excerpt shown on the blog index when no `description` is given. Inline math uses double dollars: $$\pi_1(X)$$, $$H_*(X;\Z)$$, $$\colim_i X_i$$.
 
