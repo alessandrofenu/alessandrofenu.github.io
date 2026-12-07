@@ -4,6 +4,9 @@ published: true        # set to true to see it on the site, then delete this fil
 tags: [homotopy theory, knots, knot-theory, invariants, milnor, massey]
 description: A calculation of the Milnor's invariants of the knots W_k
 readings:
+  - author: R. Porter
+    title: "Milnor's \\(\\bar{\\mu}\\)-invariants and Massey products"
+    link: https://doi.org/10.1090/S0002-9947-1980-0549154-9
   - author: V. Turaev
     title: "Introduction to Combinatorial Torsion"
 ---
@@ -131,3 +134,5 @@ We are now ready to cite the main result.
 3. $$\nabla_L(z)=\text{constant}\cdot z^{q(l-1)} + \text{ higher degree terms}$$.
 
 </div>
+
+So essentially, what this is telling us is "Massey product of the dual of the meridians vanish if and only if the same length $$\bar{\mu}$$ vanish". After an interesting question by G.M. I was led to discover that in [[1]](#reading-1) a stronger result holds: "the whole information of Massey product with respect to the complement of each component is the same information as the Milnor invariant of the exterior" but I won't take care of "Massey products in a system" (as [[1]](#reading-1) names it).
