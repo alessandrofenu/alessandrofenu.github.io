@@ -35,3 +35,4 @@ defaults:
 
 exclude:
   - BLOG_GUIDE.md
+  - CLAUDE.md
