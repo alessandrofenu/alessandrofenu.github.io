@@ -4,11 +4,11 @@ published: true        # set to true to see it on the site, then delete this fil
 tags: [homotopy theory, knots, knot-theory, invariants, milnor, massey]
 description: A calculation of the Milnor's invariants of the knots W_k
 readings:
+  - author: V. Turaev
+    title: "Introduction to Combinatorial Torsion"
   - author: R. Porter
     title: "Milnor's \\(\\bar{\\mu}\\)-invariants and Massey products"
     link: https://doi.org/10.1090/S0002-9947-1980-0549154-9
-  - author: V. Turaev
-    title: "Introduction to Combinatorial Torsion"
 ---
 A couple of days ago I had to prepare a short talk for a working group about configuration spaces, Massey products and string topology.
 
@@ -135,4 +135,18 @@ We are now ready to cite the main result.
 
 </div>
 
-So essentially, what this is telling us is "Massey product of the dual of the meridians vanish if and only if the same length $$\bar{\mu}$$ vanish". After an interesting question by G.M. I was led to discover that in [[1]](#reading-1) a stronger result holds: "the whole information of Massey product with respect to the complement of each component is the same information as the Milnor invariant of the exterior" but I won't take care of "Massey products in a system" (as [[1]](#reading-1) names it).
+So essentially, what this is telling us is "Massey products of the dual of the meridians vanish if and only if the same length $$\bar{\mu}$$'s vanish" and that this number is controlled by the first non vanishing coefficient of the Conway polynomial. After an interesting question by G.M. I was led to discover that in [[2]](#reading-2) a stronger result holds: "the whole information of Massey product with respect to the complement of each component is the same information as the Milnor invariant of the exterior" but I won't take care of "Massey products in a system" (as [[2]](#reading-2) names it).
+
+## Example
+
+Let us now come to the example (the most educational part for me). We will compute (using the theorem) some of these invariants for the cas of the $$W_k$$ links. For me 
+
+<div class="definition" markdown="1">
+
+**Definition**. The link $$W_k$$ is the link obtained by $$-1/k$$ surgery on one (oriented) component of the Borromean rings.
+
+</div>
+
+[insert figure]
+
+Note that the box int the figure means $$k$$ (let us say righthanded) *full* twists: from here the ambiguity of the name (one would rather call this $$W_{2k}$$?).
