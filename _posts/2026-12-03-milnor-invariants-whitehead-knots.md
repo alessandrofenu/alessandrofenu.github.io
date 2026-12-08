@@ -166,3 +166,38 @@ $$
 $$
 
 which, together with $$\nabla_{W_0}=0$$ (excercise) gives us $$\nabla_{W_k}=\pm k\cdot z^3$$.
+
+### Milnor invariants
+
+With this example, which I adapted completely from Turaev's computation in the case $$$k=1$$ from [[1]](#reading-1) we face some "luck". The standard meridians already generate the fundamental group of its exterior, henche the writing of the longitudes $$\lambda_i$$ does not have to be done in a quotient. To see why this is true we will use (without proving) the following facts.
+
+<div class="theorem" markdown="1">
+
+**Theorem**. The fundamental group of the exterior of the Borromean rings admits the following presentation
+
+$$
+\pi_1(E_{B})=\langle x_1, x_2, x_3 \mid [x_1, \lambda_1], [x_2, \lambda_2], [x_3, \lambda_3]\rangle.
+$$
+
+</div>
+
+Moreover:
+
+<div class="theorem" markdown="1">
+
+**Theorem**. A surgery on the unknots gives $$S^3$$ if and only if it is a $$\frac{\pm 1}{n}$$ surgery for $$n\in \mathbb{N}_{>0}$$.
+
+</div>
+
+Hence, a corollary of this is that we can compute the fundamental group of exterior of the Whitehead knots by using Van Kampen theorem on the exterior of the Borromean rings $$+$$ gluing a torus on the boundary of the third component by using the self-diffeomorphism corresponding to the $$\frac{-1}{k}$$ surgery. We are then using the first theorem to really write a presentation and the second theorem to be sure that the final space is the complement of the $$W_k$$ inside $$S^3$$ and we did not change the ambient space.
+
+Putting these together we obtain
+
+<div class="theorem" markdown="1">
+
+**Theorem**. The gluing of the torus gives us the relation $$x_3\lambda_3^k =1$$, from which $$[x_3, \lambda_3]=1$$ is automatic. The relation $$[x_1, \lambda_1]$$ was redundant henche 
+$$
+\pi_1(E_{W_k})\cong \langle x_1, x_2, [x_2, \lambda_2]\rangle.
+$$
+
+</div>
