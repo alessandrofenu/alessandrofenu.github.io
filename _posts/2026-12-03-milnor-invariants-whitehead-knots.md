@@ -139,7 +139,7 @@ So essentially, what this is telling us is "Massey products of the dual of the m
 
 ## Example
 
-Let us now come to the example (the most educational part for me). We will compute (using the theorem) some of these invariants for the cas of the $$W_k$$ links. For me 
+Let us now come to the example (the most educational part for me). We will compute (using the theorem) some of these invariants for the case of the $$W_k$$ links. For me 
 
 <div class="definition" markdown="1">
 
@@ -149,4 +149,20 @@ Let us now come to the example (the most educational part for me). We will compu
 
 [insert figure]
 
-Note that the box int the figure means $$k$$ (let us say righthanded) *full* twists: from here the ambiguity of the name (one would rather call this $$W_{2k}$$?).
+Note that the box in the figure means $$k$$ (let us say righthanded) *full* twists: from here the ambiguity of the name (one would rather call this $$W_{2k}$$?).
+
+Let us start computing invariants.
+
+### Conway polynomial of $$W_k$$
+
+The funniest one is the Conway polynomial. The skein relation simplifies a lot: if we choose the "left-most" crossing inside the $$k$$-box in the diagram, either him or its swapped are simplifying a full turn inside the box. Without loss of generality (which in fact will leave us with a sign ambiguity) let us suppose that $$L^{-}$$ is the link $$W_{k-1}$$. It remains to look who is $$L_0$$. It is simply the connected sum of a positive Hopf link and a negative Hopf link, as per the drawing
+
+[i will put the second figure]
+
+And, still as per the drawing, has Conway polynomial equal to $$\nabla=-z^2$$. The skein recurrence then gives us:
+
+$$
+\nabla_{W_k}-\nabla_{W_{k-1}}=z\cdot (\overbrace{-z^2}^{\nabla_{(W_k)_0}})
+$$
+
+which, together with $$\nabla_{W_0}=0$$ (excercise) gives us $$\nabla_{W_k}=\pm k\cdot z^3$$.
