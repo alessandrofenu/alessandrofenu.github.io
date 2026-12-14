@@ -15,8 +15,10 @@ layout: null
     <url><loc>https://alefenu.com/operad_riassunto.pdf</loc></url>
     <url><loc>https://alefenu.com/firstapproach.pdf</loc></url>
     <url><loc>https://alefenu.com/orlik-solomon.pdf</loc></url>
+{% comment %} blog hidden for now
     <url><loc>https://alefenu.com/blog/</loc>{% if site.posts.size > 0 %}<lastmod>{{ site.posts.first.date | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
 {%- for post in site.posts %}
     <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}</lastmod></url>
 {%- endfor %}
+{% endcomment %}
 </urlset>

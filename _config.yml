@@ -20,8 +20,8 @@ kramdown:
 # Post URLs: /blog/<slug>/
 permalink: /blog/:title/
 
-plugins:
-  - jekyll-feed
+plugins: []
+#  - jekyll-feed   # blog hidden for now: re-enable together with the exclude entries below
 
 feed:
   path: blog/feed.xml
@@ -36,3 +36,6 @@ defaults:
 exclude:
   - BLOG_GUIDE.md
   - CLAUDE.md
+  # Blog hidden for now: remove these two lines (and re-enable jekyll-feed above) to publish it again
+  - blog
+  - _posts
