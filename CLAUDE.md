@@ -43,6 +43,9 @@ When the user asks to upload, publish, push or sync this folder to GitHub, do th
    ```
    The site rebuilds in 1–2 minutes. Give the user https://alefenu.com.
 
+   Commits in this repo carry **no** `Co-Authored-By: Claude` trailer (or any other Claude
+   attribution): the user is the sole author. Also set in `.claude/settings.local.json`.
+
 ## Never upload
 
 - `poisson_redirect/` is the redirect page for the old university address and is not part of this site.
